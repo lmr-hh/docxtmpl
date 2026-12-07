@@ -5,7 +5,7 @@ import tempfile
 import zipfile
 from os import path
 
-import docxtpl
+import docform
 import jinja2
 from flask import request, Response, send_file
 from werkzeug.datastructures import WWWAuthenticate
@@ -29,7 +29,7 @@ def do_template() -> Response:
 
     app.logger.info("Rendering docx template")
     try:
-        template = docxtpl.DocxTemplate(
+        template = docform.DocxTemplate(
             io.BytesIO(request.files["template"].stream.read())
         )
         template.render(context, jinja2.Environment(
